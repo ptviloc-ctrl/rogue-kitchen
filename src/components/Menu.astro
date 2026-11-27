@@ -3,6 +3,7 @@ import menu from '../data/menu.json';
 import { ALLERGENS, ALLERGEN_MAP } from '../data/allergens';
 import { useTranslations, formatPrice, type Lang } from '../i18n/ui';
 import AllergenIcon from './AllergenIcon.astro';
+import Picture from './Picture.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -89,10 +90,26 @@ const categories = menu.categories
               class="menu-item group relative rounded-xl border border-transparent p-4 transition-colors hover:border-line hover:bg-white"
               data-allergens={item.allergens.join(' ')}
             >
-              <article>
+              <article class="flex gap-4">
                 {item.image && (
-                  <img src={item.image} alt={item[lang].name} loading="lazy" decoding="async" width="640" height="400" class="mb-3 aspect-[16/10] w-full rounded-lg object-cover" />
+                  <button
+                    type="button"
+                    class="gallery-open group/img relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-line sm:h-24 sm:w-24"
+                    data-src={item.image}
+                    data-alt={item[lang].name}
+                    aria-label={`${lang === 'es' ? 'Ver foto' : 'View photo'}: ${item[lang].name}`}
+                  >
+                    <Picture
+                      src={item.image}
+                      alt=""
+                      width={800}
+                      height={600}
+                      sizes="96px"
+                      class="h-full w-full object-cover transition-transform duration-300 group-hover/img:scale-110"
+                    />
+                  </button>
                 )}
+                <div class="min-w-0 flex-1">
                 <div class="flex items-baseline gap-3">
                   <h4 class="font-display text-lg font-medium text-charcoal">
                     {item[lang].name}
@@ -137,6 +154,7 @@ const categories = menu.categories
                   <span class="warn-badge ml-auto hidden rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-red-700">
                     ⚠ {t('menu.warning')}
                   </span>
+                </div>
                 </div>
               </article>
             </li>

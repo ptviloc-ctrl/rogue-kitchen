@@ -1,10 +1,26 @@
 {
   "currency": "EUR",
   "categories": [
-    { "id": "starters", "en": "Starters", "es": "Entrantes" },
-    { "id": "salads-pasta", "en": "Salads & Pasta", "es": "Ensaladas y Pasta" },
-    { "id": "mains", "en": "Main Courses", "es": "Platos Principales" },
-    { "id": "burgers", "en": "Burgers", "es": "Hamburguesas" }
+    {
+      "id": "starters",
+      "en": "Starters",
+      "es": "Entrantes"
+    },
+    {
+      "id": "salads-pasta",
+      "en": "Salads & Pasta",
+      "es": "Ensaladas y Pasta"
+    },
+    {
+      "id": "mains",
+      "en": "Main Courses",
+      "es": "Platos Principales"
+    },
+    {
+      "id": "burgers",
+      "en": "Burgers",
+      "es": "Hamburguesas"
+    }
   ],
   "items": [
     {
@@ -15,55 +31,98 @@
       "image": "",
       "price": 16.95,
       "priceFrom": false,
-      "en": { "name": "Grilled Octopus", "description": "Served with baby potatoes, fresh salad, and lime & black garlic mayonnaise." },
-      "es": { "name": "Pulpo a la Brasa", "description": "Servido con patatas baby, ensalada fresca y mayonesa de lima y ajo negro." },
+      "en": {
+        "name": "Grilled Octopus",
+        "description": "Served with baby potatoes, fresh salad, and lime & black garlic mayonnaise."
+      },
+      "es": {
+        "name": "Pulpo a la Brasa",
+        "description": "Servido con patatas baby, ensalada fresca y mayonesa de lima y ajo negro."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["molluscs"]
+      "allergens": [
+        "molluscs"
+      ]
     },
     {
       "id": "garlic-prawns",
       "category": "starters",
       "available": true,
       "featured": true,
-      "image": "",
-      "price": 15.00,
+      "image": "/images/menu/gambas-al-ajillo-cazuela.jpg",
+      "price": 15.0,
       "priceFrom": false,
-      "en": { "name": "Garlic Prawns", "description": "Juicy shrimp cooked in olive oil with garlic and a spicy touch. Served with bread." },
-      "es": { "name": "Gambas al Ajillo", "description": "Jugosas gambas cocinadas en aceite de oliva con ajo y un toque picante. Servidas con pan." },
+      "en": {
+        "name": "Garlic Prawns",
+        "description": "Juicy shrimp cooked in olive oil with garlic and a spicy touch. Served with bread."
+      },
+      "es": {
+        "name": "Gambas al Ajillo",
+        "description": "Jugosas gambas cocinadas en aceite de oliva con ajo y un toque picante. Servidas con pan."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["crustaceans", "gluten"]
+      "allergens": [
+        "crustaceans",
+        "gluten"
+      ]
     },
     {
       "id": "rogue-kitchen-mussels",
       "category": "starters",
       "available": true,
       "featured": false,
-      "image": "",
-      "price": 13.00,
+      "image": "/images/menu/mejillones-crema-rogue-kitchen.jpg",
+      "price": 13.0,
       "priceFrom": false,
-      "en": { "name": "Rogue Kitchen Mussels", "description": "Fresh mussels cooked in house sauce. Served with bread." },
-      "es": { "name": "Mejillones Rogue Kitchen", "description": "Mejillones frescos cocinados en nuestra salsa de la casa. Servidos con pan." },
+      "en": {
+        "name": "Rogue Kitchen Mussels",
+        "description": "Fresh mussels cooked in house sauce. Served with bread."
+      },
+      "es": {
+        "name": "Mejillones Rogue Kitchen",
+        "description": "Mejillones frescos cocinados en nuestra salsa de la casa. Servidos con pan."
+      },
       "options": [],
       "extras": [
-        { "en": "Add shrimp", "es": "Añadir gambas", "price": 5.00 }
+        {
+          "en": "Add shrimp",
+          "es": "Añadir gambas",
+          "price": 5.0
+        }
       ],
-      "allergens": ["gluten", "milk", "molluscs", "sulphites"]
+      "allergens": [
+        "gluten",
+        "milk",
+        "molluscs",
+        "sulphites"
+      ]
     },
     {
       "id": "italian-bruschetta",
       "category": "starters",
       "available": true,
       "featured": false,
-      "image": "",
-      "price": 8.00,
+      "image": "/images/menu/tosta-tomate-albahaca-balsamico.jpg",
+      "price": 8.0,
       "priceFrom": false,
-      "en": { "name": "Italian Bruschetta", "description": "Toasted bread topped with cherry tomatoes, fresh basil, and extra virgin olive oil." },
-      "es": { "name": "Bruschetta Italiana", "description": "Pan tostado con tomates cherry, albahaca fresca y aceite de oliva virgen extra." },
+      "en": {
+        "name": "Italian Bruschetta",
+        "description": "Toasted bread topped with cherry tomatoes, fresh basil, and extra virgin olive oil."
+      },
+      "es": {
+        "name": "Bruschetta Italiana",
+        "description": "Pan tostado con tomates cherry, albahaca fresca y aceite de oliva virgen extra."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "milk", "eggs", "fish"]
+      "allergens": [
+        "gluten",
+        "milk",
+        "eggs",
+        "fish"
+      ]
     },
     {
       "id": "chicken-strips",
@@ -71,13 +130,25 @@
       "available": true,
       "featured": false,
       "image": "",
-      "price": 8.00,
+      "price": 8.0,
       "priceFrom": false,
-      "en": { "name": "Chicken Strips", "description": "Crispy fried chicken strips, tender and juicy inside, served with our signature sauce." },
-      "es": { "name": "Tiras de Pollo Crujientes", "description": "Tiras de pollo crujientes por fuera y jugosas por dentro, acompañadas de nuestra salsa especial." },
+      "en": {
+        "name": "Chicken Strips",
+        "description": "Crispy fried chicken strips, tender and juicy inside, served with our signature sauce."
+      },
+      "es": {
+        "name": "Tiras de Pollo Crujientes",
+        "description": "Tiras de pollo crujientes por fuera y jugosas por dentro, acompañadas de nuestra salsa especial."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "milk", "soy", "eggs", "celery"]
+      "allergens": [
+        "gluten",
+        "milk",
+        "soy",
+        "eggs",
+        "celery"
+      ]
     },
     {
       "id": "jalapeno-poppers",
@@ -87,11 +158,22 @@
       "image": "",
       "price": 8.95,
       "priceFrom": false,
-      "en": { "name": "Jalapeño Poppers", "description": "Crispy fried jalapeños filled with melted cheese." },
-      "es": { "name": "Jalapeños Rellenos", "description": "Jalapeños crujientes rellenos de queso fundido." },
+      "en": {
+        "name": "Jalapeño Poppers",
+        "description": "Crispy fried jalapeños filled with melted cheese."
+      },
+      "es": {
+        "name": "Jalapeños Rellenos",
+        "description": "Jalapeños crujientes rellenos de queso fundido."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "milk", "eggs", "sulphites"]
+      "allergens": [
+        "gluten",
+        "milk",
+        "eggs",
+        "sulphites"
+      ]
     },
     {
       "id": "chicken-wings",
@@ -99,13 +181,23 @@
       "available": true,
       "featured": false,
       "image": "",
-      "price": 8.00,
+      "price": 8.0,
       "priceFrom": false,
-      "en": { "name": "Chicken Wings", "description": "Choice of BBQ or Piri Piri glaze." },
-      "es": { "name": "Alitas de Pollo", "description": "A elegir con salsa BBQ o Piri Piri." },
+      "en": {
+        "name": "Chicken Wings",
+        "description": "Choice of BBQ or Piri Piri glaze."
+      },
+      "es": {
+        "name": "Alitas de Pollo",
+        "description": "A elegir con salsa BBQ o Piri Piri."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "milk", "eggs"]
+      "allergens": [
+        "gluten",
+        "milk",
+        "eggs"
+      ]
     },
     {
       "id": "soup-of-the-day",
@@ -115,8 +207,14 @@
       "image": "",
       "price": 8.95,
       "priceFrom": false,
-      "en": { "name": "Soup of the Day", "description": "Ask our team for today's homemade selection." },
-      "es": { "name": "Sopa del Día", "description": "Pregunta a nuestro equipo por la elaboración casera de hoy." },
+      "en": {
+        "name": "Soup of the Day",
+        "description": "Ask our team for today's homemade selection."
+      },
+      "es": {
+        "name": "Sopa del Día",
+        "description": "Pregunta a nuestro equipo por la elaboración casera de hoy."
+      },
       "options": [],
       "extras": [],
       "allergens": []
@@ -126,28 +224,49 @@
       "category": "salads-pasta",
       "available": true,
       "featured": false,
-      "image": "",
+      "image": "/images/menu/ensalada-cesar-pollo-pan.jpg",
       "price": 14.95,
       "priceFrom": false,
-      "en": { "name": "Caesar Salad", "description": "Crisp lettuce with grilled chicken fillet and our special house Caesar dressing." },
-      "es": { "name": "Ensalada César", "description": "Lechuga fresca con pechuga de pollo a la plancha y nuestra salsa César especial." },
+      "en": {
+        "name": "Caesar Salad",
+        "description": "Crisp lettuce with grilled chicken fillet and our special house Caesar dressing."
+      },
+      "es": {
+        "name": "Ensalada César",
+        "description": "Lechuga fresca con pechuga de pollo a la plancha y nuestra salsa César especial."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "milk", "eggs", "fish"]
+      "allergens": [
+        "gluten",
+        "milk",
+        "eggs",
+        "fish"
+      ]
     },
     {
       "id": "goat-cheese-salad",
       "category": "salads-pasta",
       "available": true,
       "featured": false,
-      "image": "",
+      "image": "/images/menu/ensalada-pollo-crujiente.jpg",
       "price": 14.95,
       "priceFrom": false,
-      "en": { "name": "Goat Cheese Salad", "description": "Mixed greens with warm goat cheese, caramelized onion, and house jam." },
-      "es": { "name": "Ensalada de Queso de Cabra", "description": "Brotes tiernos con queso de cabra templado, cebolla caramelizada y mermelada." },
+      "en": {
+        "name": "Goat Cheese Salad",
+        "description": "Mixed greens with warm goat cheese, caramelized onion, and house jam."
+      },
+      "es": {
+        "name": "Ensalada de Queso de Cabra",
+        "description": "Brotes tiernos con queso de cabra templado, cebolla caramelizada y mermelada."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "milk", "celery"]
+      "allergens": [
+        "gluten",
+        "milk",
+        "celery"
+      ]
     },
     {
       "id": "salmon-salad",
@@ -157,13 +276,26 @@
       "image": "",
       "price": 13.95,
       "priceFrom": false,
-      "en": { "name": "Salmon Salad", "description": "Fresh salmon salad dressed with the chef's homemade sauce." },
-      "es": { "name": "Ensalada de Salmón", "description": "Ensalada fresca de salmón aliñada con la salsa casera del chef." },
+      "en": {
+        "name": "Salmon Salad",
+        "description": "Fresh salmon salad dressed with the chef's homemade sauce."
+      },
+      "es": {
+        "name": "Ensalada de Salmón",
+        "description": "Ensalada fresca de salmón aliñada con la salsa casera del chef."
+      },
       "options": [],
       "extras": [
-        { "en": "Add shrimp", "es": "Añadir gambas", "price": 5.00 }
+        {
+          "en": "Add shrimp",
+          "es": "Añadir gambas",
+          "price": 5.0
+        }
       ],
-      "allergens": ["celery", "fish"]
+      "allergens": [
+        "celery",
+        "fish"
+      ]
     },
     {
       "id": "homemade-lasagna",
@@ -173,25 +305,47 @@
       "image": "",
       "price": 15.95,
       "priceFrom": false,
-      "en": { "name": "Homemade Lasagna", "description": "Traditional oven-baked meat lasagna with rich béchamel and melted cheese." },
-      "es": { "name": "Lasaña Casera", "description": "Lasaña tradicional horneada con salsa boloñesa, bechamel cremosa y queso gratinado." },
+      "en": {
+        "name": "Homemade Lasagna",
+        "description": "Traditional oven-baked meat lasagna with rich béchamel and melted cheese."
+      },
+      "es": {
+        "name": "Lasaña Casera",
+        "description": "Lasaña tradicional horneada con salsa boloñesa, bechamel cremosa y queso gratinado."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "celery", "soy", "milk"]
+      "allergens": [
+        "gluten",
+        "celery",
+        "soy",
+        "milk"
+      ]
     },
     {
       "id": "bolognese-pasta",
       "category": "salads-pasta",
       "available": true,
       "featured": false,
-      "image": "",
+      "image": "/images/menu/espaguetis-bolonesa-queso.jpg",
       "price": 14.95,
       "priceFrom": false,
-      "en": { "name": "Bolognese Pasta", "description": "Traditional slow-cooked Italian meat sauce over fresh pasta." },
-      "es": { "name": "Pasta Boloñesa", "description": "Pasta con nuestra salsa boloñesa tradicional cocinada a fuego lento." },
+      "en": {
+        "name": "Bolognese Pasta",
+        "description": "Traditional slow-cooked Italian meat sauce over fresh pasta."
+      },
+      "es": {
+        "name": "Pasta Boloñesa",
+        "description": "Pasta con nuestra salsa boloñesa tradicional cocinada a fuego lento."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "celery", "soy", "milk"]
+      "allergens": [
+        "gluten",
+        "celery",
+        "soy",
+        "milk"
+      ]
     },
     {
       "id": "pesto-pasta",
@@ -199,78 +353,150 @@
       "available": true,
       "featured": false,
       "image": "",
-      "price": 16.00,
+      "price": 16.0,
       "priceFrom": true,
-      "en": { "name": "Pesto Pasta", "description": "Fresh basil pesto pasta with your choice of grilled chicken or sautéed shrimp." },
-      "es": { "name": "Pasta al Pesto", "description": "Pasta con salsa pesto de albahaca fresca a elegir con pollo o gambas salteadas." },
+      "en": {
+        "name": "Pesto Pasta",
+        "description": "Fresh basil pesto pasta with your choice of grilled chicken or sautéed shrimp."
+      },
+      "es": {
+        "name": "Pasta al Pesto",
+        "description": "Pasta con salsa pesto de albahaca fresca a elegir con pollo o gambas salteadas."
+      },
       "options": [
-        { "en": "Chicken", "es": "Pollo", "price": 16.00 },
-        { "en": "Shrimp", "es": "Gambas", "price": 17.95 }
+        {
+          "en": "Chicken",
+          "es": "Pollo",
+          "price": 16.0
+        },
+        {
+          "en": "Shrimp",
+          "es": "Gambas",
+          "price": 17.95
+        }
       ],
       "extras": [],
-      "allergens": ["milk", "peanuts", "crustaceans"]
+      "allergens": [
+        "milk",
+        "peanuts",
+        "crustaceans"
+      ]
     },
     {
       "id": "fillet-steak",
       "category": "mains",
       "available": true,
       "featured": true,
-      "image": "",
-      "price": 31.00,
+      "image": "/images/menu/solomillo-rogue-kitchen.jpg",
+      "price": 31.0,
       "priceFrom": false,
-      "en": { "name": "Fillet Steak", "description": "Prime fillet steak served with sautéed onion & mushrooms, and chips or baby potatoes." },
-      "es": { "name": "Solomillo de Ternera", "description": "Solomillo de ternera de primera calidad con cebolla y champiñones salteados, acompañado de patatas fritas o patatas baby." },
+      "en": {
+        "name": "Fillet Steak",
+        "description": "Prime fillet steak served with sautéed onion & mushrooms, and chips or baby potatoes."
+      },
+      "es": {
+        "name": "Solomillo de Ternera",
+        "description": "Solomillo de ternera de primera calidad con cebolla y champiñones salteados, acompañado de patatas fritas o patatas baby."
+      },
       "options": [],
       "extras": [
-        { "en": "Homemade sauce: pepper, mushroom, béarnaise, blue cheese or gravy", "es": "Salsa casera: pimienta, champiñones, bearnesa, queso azul o gravy", "price": 3.00 },
-        { "en": "Extra vegetables", "es": "Verduras extra", "price": 4.00 }
+        {
+          "en": "Homemade sauce: pepper, mushroom, béarnaise, blue cheese or gravy",
+          "es": "Salsa casera: pimienta, champiñones, bearnesa, queso azul o gravy",
+          "price": 3.0
+        },
+        {
+          "en": "Extra vegetables",
+          "es": "Verduras extra",
+          "price": 4.0
+        }
       ],
-      "allergens": ["gluten", "soy", "celery"]
+      "allergens": [
+        "gluten",
+        "soy",
+        "celery"
+      ]
     },
     {
       "id": "sirloin-steak",
       "category": "mains",
       "available": true,
       "featured": false,
-      "image": "",
+      "image": "/images/menu/entrecot-papas-salsa-pimienta.jpg",
       "price": 23.95,
       "priceFrom": false,
-      "en": { "name": "Sirloin Steak", "description": "Grilled sirloin steak served with sautéed onion & mushrooms, and chips or baby potatoes." },
-      "es": { "name": "Entrecot de Ternera", "description": "Entrecot de ternera a la parrilla con cebolla y champiñones salteados, acompañado de patatas fritas o patatas baby." },
+      "en": {
+        "name": "Sirloin Steak",
+        "description": "Grilled sirloin steak served with sautéed onion & mushrooms, and chips or baby potatoes."
+      },
+      "es": {
+        "name": "Entrecot de Ternera",
+        "description": "Entrecot de ternera a la parrilla con cebolla y champiñones salteados, acompañado de patatas fritas o patatas baby."
+      },
       "options": [],
       "extras": [
-        { "en": "Homemade sauce: pepper, mushroom, béarnaise, blue cheese or gravy", "es": "Salsa casera: pimienta, champiñones, bearnesa, queso azul o gravy", "price": 3.00 },
-        { "en": "Extra vegetables", "es": "Verduras extra", "price": 4.00 }
+        {
+          "en": "Homemade sauce: pepper, mushroom, béarnaise, blue cheese or gravy",
+          "es": "Salsa casera: pimienta, champiñones, bearnesa, queso azul o gravy",
+          "price": 3.0
+        },
+        {
+          "en": "Extra vegetables",
+          "es": "Verduras extra",
+          "price": 4.0
+        }
       ],
-      "allergens": ["gluten", "soy", "celery"]
+      "allergens": [
+        "gluten",
+        "soy",
+        "celery"
+      ]
     },
     {
       "id": "bbq-ribs",
       "category": "mains",
       "available": true,
       "featured": false,
-      "image": "",
+      "image": "/images/menu/costillas-barbacoa-patatas.jpg",
       "price": 21.95,
       "priceFrom": false,
-      "en": { "name": "BBQ Ribs", "description": "Tender slow-cooked pork ribs glazed in BBQ sauce, served with fresh salad and baby potatoes." },
-      "es": { "name": "Costillas a la Barbacoa", "description": "Costillas de cerdo tiernas glaseadas en salsa barbacoa, servidas con ensalada fresca y patatas baby." },
+      "en": {
+        "name": "BBQ Ribs",
+        "description": "Tender slow-cooked pork ribs glazed in BBQ sauce, served with fresh salad and baby potatoes."
+      },
+      "es": {
+        "name": "Costillas a la Barbacoa",
+        "description": "Costillas de cerdo tiernas glaseadas en salsa barbacoa, servidas con ensalada fresca y patatas baby."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "soy", "celery"]
+      "allergens": [
+        "gluten",
+        "soy",
+        "celery"
+      ]
     },
     {
       "id": "grilled-lamb-chops",
       "category": "mains",
       "available": true,
       "featured": false,
-      "image": "",
+      "image": "/images/menu/chuletillas-cordero-brasa-patatas.jpg",
       "price": 21.95,
       "priceFrom": false,
-      "en": { "name": "Grilled Lamb Chops", "description": "Served with seasonal vegetables and baby potatoes." },
-      "es": { "name": "Chuletillas de Cordero a la Brasa", "description": "Servidas con verduras salteadas y patatas baby." },
+      "en": {
+        "name": "Grilled Lamb Chops",
+        "description": "Served with seasonal vegetables and baby potatoes."
+      },
+      "es": {
+        "name": "Chuletillas de Cordero a la Brasa",
+        "description": "Servidas con verduras salteadas y patatas baby."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten"]
+      "allergens": [
+        "gluten"
+      ]
     },
     {
       "id": "cajun-chicken-breast",
@@ -280,112 +506,201 @@
       "image": "",
       "price": 16.95,
       "priceFrom": false,
-      "en": { "name": "Cajun Chicken Breast", "description": "Spiced Cajun grilled chicken breast served with vegetables and baby potatoes." },
-      "es": { "name": "Pechuga de Pollo Cajún", "description": "Pechuga de pollo a la parrilla con especias cajún, acompañada de verduras y patatas baby." },
+      "en": {
+        "name": "Cajun Chicken Breast",
+        "description": "Spiced Cajun grilled chicken breast served with vegetables and baby potatoes."
+      },
+      "es": {
+        "name": "Pechuga de Pollo Cajún",
+        "description": "Pechuga de pollo a la parrilla con especias cajún, acompañada de verduras y patatas baby."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "celery"]
+      "allergens": [
+        "gluten",
+        "celery"
+      ]
     },
     {
       "id": "grilled-chicken-breast",
       "category": "mains",
       "available": true,
       "featured": false,
-      "image": "",
-      "price": 15.50,
+      "image": "/images/menu/pollo-plancha-papas-arrugadas.jpg",
+      "price": 15.5,
       "priceFrom": false,
-      "en": { "name": "Grilled Chicken Breast", "description": "Served with seasonal vegetables and baby potatoes." },
-      "es": { "name": "Pechuga de Pollo a la Plancha", "description": "Servida con verduras de temporada y patatas baby." },
+      "en": {
+        "name": "Grilled Chicken Breast",
+        "description": "Served with seasonal vegetables and baby potatoes."
+      },
+      "es": {
+        "name": "Pechuga de Pollo a la Plancha",
+        "description": "Servida con verduras de temporada y patatas baby."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "celery"]
+      "allergens": [
+        "gluten",
+        "celery"
+      ]
     },
     {
       "id": "fish-and-chips",
       "category": "mains",
       "available": true,
       "featured": false,
-      "image": "",
+      "image": "/images/menu/fish-and-chips-salsa-verde.jpg",
       "price": 15.95,
       "priceFrom": false,
-      "en": { "name": "Fish and Chips", "description": "Traditional English-style beer-battered Icelandic cod served with chips." },
-      "es": { "name": "Fish and Chips", "description": "Bacalao de Islandia rebozado al auténtico estilo inglés acompañado de patatas fritas." },
+      "en": {
+        "name": "Fish and Chips",
+        "description": "Traditional English-style beer-battered Icelandic cod served with chips."
+      },
+      "es": {
+        "name": "Fish and Chips",
+        "description": "Bacalao de Islandia rebozado al auténtico estilo inglés acompañado de patatas fritas."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "soy", "eggs", "fish"]
+      "allergens": [
+        "gluten",
+        "soy",
+        "eggs",
+        "fish"
+      ]
     },
     {
       "id": "king-prawns-rogue-kitchen",
       "category": "mains",
       "available": true,
       "featured": true,
-      "image": "",
+      "image": "/images/menu/langostinos-criolla-arroz-blanco.jpg",
       "price": 18.95,
       "priceFrom": false,
-      "en": { "name": "King Prawns Rogue Kitchen", "description": "House specialty: king prawns in a creamy coconut and chili sauce, served with rice and patacones." },
-      "es": { "name": "Langostinos Rogue Kitchen", "description": "Especialidad de la casa: langostinos en salsa de coco y chile suave, acompañados de arroz y patacones." },
+      "en": {
+        "name": "King Prawns Rogue Kitchen",
+        "description": "House specialty: king prawns in a creamy coconut and chili sauce, served with rice and patacones."
+      },
+      "es": {
+        "name": "Langostinos Rogue Kitchen",
+        "description": "Especialidad de la casa: langostinos en salsa de coco y chile suave, acompañados de arroz y patacones."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "soy", "eggs", "crustaceans"]
+      "allergens": [
+        "gluten",
+        "soy",
+        "eggs",
+        "crustaceans"
+      ]
     },
     {
       "id": "fish-of-the-day",
       "category": "mains",
       "available": true,
       "featured": false,
-      "image": "",
+      "image": "/images/menu/salmon-plancha-langostinos-verduras.jpg",
       "price": 19.95,
       "priceFrom": false,
-      "en": { "name": "Fish of the Day", "description": "Fresh market catch served with seasonal vegetables and baby potatoes." },
-      "es": { "name": "Pescado del Día", "description": "Pescado fresco de lonja servido con verduras y patatas baby." },
+      "en": {
+        "name": "Fish of the Day",
+        "description": "Fresh market catch served with seasonal vegetables and baby potatoes."
+      },
+      "es": {
+        "name": "Pescado del Día",
+        "description": "Pescado fresco de lonja servido con verduras y patatas baby."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "fish", "crustaceans", "molluscs"]
+      "allergens": [
+        "gluten",
+        "fish",
+        "crustaceans",
+        "molluscs"
+      ]
     },
     {
       "id": "fajitas",
       "category": "mains",
       "available": true,
       "featured": false,
-      "image": "",
+      "image": "/images/menu/fajitas-pollo-verduras-sarten.jpg",
       "price": 16.95,
       "priceFrom": true,
-      "en": { "name": "Fajitas", "description": "Sizzling fajitas served with warm Mexican tortillas and traditional sauces." },
-      "es": { "name": "Fajitas Mexicanas", "description": "Fajitas servidas con tortillas mexicanas calientes y sus salsas tradicionales." },
+      "en": {
+        "name": "Fajitas",
+        "description": "Sizzling fajitas served with warm Mexican tortillas and traditional sauces."
+      },
+      "es": {
+        "name": "Fajitas Mexicanas",
+        "description": "Fajitas servidas con tortillas mexicanas calientes y sus salsas tradicionales."
+      },
       "options": [
-        { "en": "Chicken", "es": "Pollo", "price": 16.95 },
-        { "en": "Beef", "es": "Ternera", "price": 21.95 }
+        {
+          "en": "Chicken",
+          "es": "Pollo",
+          "price": 16.95
+        },
+        {
+          "en": "Beef",
+          "es": "Ternera",
+          "price": 21.95
+        }
       ],
       "extras": [],
-      "allergens": ["gluten", "soy", "eggs"]
+      "allergens": [
+        "gluten",
+        "soy",
+        "eggs"
+      ]
     },
     {
       "id": "roasted-pork-loin-blue-cheese",
       "category": "mains",
       "available": true,
       "featured": false,
-      "image": "",
+      "image": "/images/menu/carne-asada-guarnicion.jpg",
       "price": 23.95,
       "priceFrom": false,
-      "en": { "name": "Roasted Pork Loin with Blue Cheese Sauce", "description": "Served with seasonal vegetables and baby potatoes." },
-      "es": { "name": "Lomo de Cerdo Asado con Salsa de Queso Azul", "description": "Servido con verduras salteadas y patatas baby." },
+      "en": {
+        "name": "Roasted Pork Loin with Blue Cheese Sauce",
+        "description": "Served with seasonal vegetables and baby potatoes."
+      },
+      "es": {
+        "name": "Lomo de Cerdo Asado con Salsa de Queso Azul",
+        "description": "Servido con verduras salteadas y patatas baby."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "milk"]
+      "allergens": [
+        "gluten",
+        "milk"
+      ]
     },
     {
       "id": "classic-burger",
       "category": "burgers",
       "available": true,
       "featured": false,
-      "image": "",
-      "price": 15.00,
+      "image": "/images/menu/hamburguesa-gourmet-aros-cebolla.jpg",
+      "price": 15.0,
       "priceFrom": false,
-      "en": { "name": "Classic Burger", "description": "100% premium beef patty in our soft bun with salad, cheese, bacon, crispy onion, and house burger sauce." },
-      "es": { "name": "Hamburguesa Clásica", "description": "Carne 100% ternera premium en pan brioche suave con lechuga, tomate, queso, bacon, cebolla crujiente y salsa burger." },
+      "en": {
+        "name": "Classic Burger",
+        "description": "100% premium beef patty in our soft bun with salad, cheese, bacon, crispy onion, and house burger sauce."
+      },
+      "es": {
+        "name": "Hamburguesa Clásica",
+        "description": "Carne 100% ternera premium en pan brioche suave con lechuga, tomate, queso, bacon, cebolla crujiente y salsa burger."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "milk", "eggs", "sesame"]
+      "allergens": [
+        "gluten",
+        "milk",
+        "eggs",
+        "sesame"
+      ]
     },
     {
       "id": "goat-cheese-burger",
@@ -395,11 +710,21 @@
       "image": "",
       "price": 16.95,
       "priceFrom": false,
-      "en": { "name": "Goat Cheese Burger", "description": "100% premium beef patty with fresh salad, melted goat cheese, and caramelized onion." },
-      "es": { "name": "Hamburguesa de Queso de Cabra", "description": "Carne 100% ternera premium con ensalada fresca, queso de cabra fundido y cebolla caramelizada." },
+      "en": {
+        "name": "Goat Cheese Burger",
+        "description": "100% premium beef patty with fresh salad, melted goat cheese, and caramelized onion."
+      },
+      "es": {
+        "name": "Hamburguesa de Queso de Cabra",
+        "description": "Carne 100% ternera premium con ensalada fresca, queso de cabra fundido y cebolla caramelizada."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "milk", "sesame"]
+      "allergens": [
+        "gluten",
+        "milk",
+        "sesame"
+      ]
     },
     {
       "id": "mexican-burger",
@@ -409,11 +734,21 @@
       "image": "",
       "price": 15.95,
       "priceFrom": false,
-      "en": { "name": "Mexican Burger", "description": "100% premium beef patty topped with fresh salad, homemade guacamole, and jalapeños." },
-      "es": { "name": "Hamburguesa Mexicana", "description": "Carne 100% ternera premium con ensalada fresca, guacamole casero y jalapeños." },
+      "en": {
+        "name": "Mexican Burger",
+        "description": "100% premium beef patty topped with fresh salad, homemade guacamole, and jalapeños."
+      },
+      "es": {
+        "name": "Hamburguesa Mexicana",
+        "description": "Carne 100% ternera premium con ensalada fresca, guacamole casero y jalapeños."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "milk", "sesame"]
+      "allergens": [
+        "gluten",
+        "milk",
+        "sesame"
+      ]
     },
     {
       "id": "cajun-chicken-burger",
@@ -423,11 +758,21 @@
       "image": "",
       "price": 15.95,
       "priceFrom": false,
-      "en": { "name": "Cajun Chicken Burger", "description": "Spiced Cajun chicken breast burger with fresh salad and melted cheese." },
-      "es": { "name": "Hamburguesa de Pollo Cajún", "description": "Pechuga de pollo marinada con especias cajún, ensalada fresca y queso fundido." },
+      "en": {
+        "name": "Cajun Chicken Burger",
+        "description": "Spiced Cajun chicken breast burger with fresh salad and melted cheese."
+      },
+      "es": {
+        "name": "Hamburguesa de Pollo Cajún",
+        "description": "Pechuga de pollo marinada con especias cajún, ensalada fresca y queso fundido."
+      },
       "options": [],
       "extras": [],
-      "allergens": ["gluten", "milk", "sesame"]
+      "allergens": [
+        "gluten",
+        "milk",
+        "sesame"
+      ]
     }
   ]
 }

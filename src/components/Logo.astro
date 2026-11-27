@@ -1,9 +1,19 @@
 ---
-// Logotipo tipográfico provisional. Sustituir por /public/logo.svg si se dispone del logo oficial.
-interface Props { class?: string }
-const { class: cls = '' } = Astro.props;
+// Logotipo oficial (blanco sobre transparente) → usar siempre sobre fondo oscuro.
+// Archivo: public/images/logo.png (384×193, proporción ≈ 2:1)
+interface Props {
+  class?: string;
+  eager?: boolean;
+}
+const { class: cls = 'h-12 w-auto', eager = false } = Astro.props;
 ---
-<span class:list={['flex items-baseline gap-1.5 leading-none', cls]}>
-  <span class="font-display text-[1.35rem] font-semibold tracking-tight">Rogue</span>
-  <span class="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-brand">Kitchen</span>
-</span>
+<img
+  src="/images/logo.png"
+  alt="Rogue Kitchen"
+  width="384"
+  height="193"
+  class={cls}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  fetchpriority={eager ? 'high' : undefined}
+/>

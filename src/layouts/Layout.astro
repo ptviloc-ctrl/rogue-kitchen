@@ -34,7 +34,7 @@ const jsonLd = schema
       name: site.name,
       description: site.texts[lang].slogan,
       url: canonical,
-      image: ogImage,
+      image: [ogImage, new URL(site.heroImage || '/og-image.jpg', base).href],
       email: site.email,
       telephone: [site.phoneLandline.tel, site.phoneMobile.tel],
       priceRange: '€€',
@@ -87,6 +87,8 @@ const jsonLd = schema
     <link rel="alternate" hreflang="x-default" href={altEn} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/images/logo.png" as="image" />
     <meta name="theme-color" content="#1A1A1A" />
 
     <meta property="og:type" content="restaurant" />
@@ -95,6 +97,9 @@ const jsonLd = schema
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.name} />
     <meta property="og:locale" content={locale} />
     <meta property="og:locale:alternate" content={lang === 'es' ? 'en_GB' : 'es_ES'} />
     <meta name="twitter:card" content="summary_large_image" />

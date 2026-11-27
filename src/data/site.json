@@ -34,7 +34,10 @@
     "en": "",
     "es": ""
   },
-  "heroImage": "",
+  "heroImage": "/images/gallery/hero.jpg",
+  "aboutImage": "/images/gallery/portada-nosotros.jpg",
+  "galleryImage": "/images/gallery/portada-galeria.jpg",
+  "contactImage": "/images/gallery/portada-contacto.jpg",
   "texts": {
     "en": {
       "slogan": "Mediterranean and International Cuisine in Cabo Roig, Orihuela Costa",

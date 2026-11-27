@@ -1,24 +1,30 @@
 ---
 import site from '../data/site.json';
 import { useTranslations, type Lang } from '../i18n/ui';
+import Picture from './Picture.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const tx = site.texts[lang];
-const heroImage = (site as { heroImage?: string }).heroImage;
+const heroImage = site.heroImage;
+const heroAlt = lang === 'es' ? 'Sala y barra de Rogue Kitchen en Cabo Roig' : 'Rogue Kitchen dining room and bar in Cabo Roig';
 ---
 
 <section class="relative isolate overflow-hidden bg-charcoal text-white">
   {heroImage ? (
-    <img src={heroImage} alt="" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-40" fetchpriority="high" />
+    <div class="absolute inset-0 -z-10">
+      <Picture src={heroImage} alt={heroAlt} eager sizes="100vw" class="h-full w-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/65 to-charcoal/20"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
+    </div>
   ) : (
     <div aria-hidden="true" class="absolute inset-0 -z-10">
       <div class="absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-brand/30 blur-3xl"></div>
       <div class="absolute -bottom-40 -left-24 h-[24rem] w-[24rem] rounded-full bg-brand-dark/20 blur-3xl"></div>
     </div>
   )}
-  <div class="container-rk grid gap-10 py-20 sm:py-28 lg:grid-cols-12 lg:py-32">
+  <div class="container-rk grid min-h-[78svh] items-end gap-10 py-16 sm:py-24 lg:min-h-[82vh] lg:grid-cols-12 lg:items-center lg:py-32">
     <div class="lg:col-span-8">
       <p class="eyebrow !text-brand">{tx.slogan}</p>
       <h1 class="mt-5 text-4xl leading-[1.05] font-medium !text-white sm:text-6xl lg:text-7xl">

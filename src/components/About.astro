@@ -1,6 +1,7 @@
 ---
 import site from '../data/site.json';
 import { useTranslations, type Lang } from '../i18n/ui';
+import Picture from './Picture.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -17,12 +18,23 @@ const pillarIcons = [
 
 <section id="about" class="scroll-mt-16 bg-white">
   <div class="container-rk py-20 sm:py-28">
-    <div class="grid gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-5">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-6">
         <p class="eyebrow">{t('about.eyebrow')}</p>
         <h2 class="mt-4 text-3xl leading-tight sm:text-5xl">{tx.aboutTitle}</h2>
+        <p class="mt-6 text-lg leading-relaxed text-muted">{tx.aboutText}</p>
       </div>
-      <p class="text-lg leading-relaxed text-muted lg:col-span-6 lg:col-start-7 lg:pt-10">{tx.aboutText}</p>
+      {site.aboutImage && (
+        <div class="relative lg:col-span-6">
+          <div aria-hidden="true" class="absolute -bottom-3 -right-3 hidden h-full w-full rounded-2xl border-2 border-brand sm:block"></div>
+          <Picture
+            src={site.aboutImage}
+            alt={lang === 'es' ? 'Interior del restaurante Rogue Kitchen' : 'Inside Rogue Kitchen restaurant'}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            class="relative aspect-[16/10] w-full rounded-2xl object-cover shadow-xl"
+          />
+        </div>
+      )}
     </div>
 
     <ol class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">

@@ -1,10 +1,99 @@
 {
   "images": [
-    { "src": "/images/gallery/placeholder-1.svg", "en": "Grilled octopus with baby potatoes", "es": "Pulpo a la brasa con patatas baby" },
-    { "src": "/images/gallery/placeholder-2.svg", "en": "Garlic prawns in olive oil", "es": "Gambas al ajillo en aceite de oliva" },
-    { "src": "/images/gallery/placeholder-3.svg", "en": "Rogue Kitchen dining room", "es": "Sala de Rogue Kitchen" },
-    { "src": "/images/gallery/placeholder-4.svg", "en": "Signature cocktails at the bar", "es": "Cócteles de autor en la barra" },
-    { "src": "/images/gallery/placeholder-5.svg", "en": "Prime fillet steak", "es": "Solomillo de ternera" },
-    { "src": "/images/gallery/placeholder-6.svg", "en": "Terrace in Cabo Roig", "es": "Terraza en Cabo Roig" }
+    {
+      "src": "/images/menu/cocteles-tropicales-variados.jpg",
+      "en": "Tropical cocktails at our bar",
+      "es": "Cócteles tropicales en nuestra barra"
+    },
+    {
+      "src": "/images/menu/coctel-passion-fruit-martini.jpg",
+      "en": "Passion fruit martini",
+      "es": "Cóctel passion fruit martini"
+    },
+    {
+      "src": "/images/menu/cocteles-mojito-margarita-daiquiri.jpg",
+      "en": "Mojito, margarita and daiquiri",
+      "es": "Mojito, margarita y daiquiri"
+    },
+    {
+      "src": "/images/gallery/hero.jpg",
+      "en": "Rogue Kitchen dining room and cocktail bar",
+      "es": "Sala y barra de cócteles de Rogue Kitchen"
+    },
+    {
+      "src": "/images/menu/camarones-salsa-arroz-tostones.jpg",
+      "en": "Prawns in sauce with rice and tostones",
+      "es": "Camarones en salsa con arroz y tostones"
+    },
+    {
+      "src": "/images/menu/langostinos-curry-arroz-platano.jpg",
+      "en": "King prawns in curry sauce with rice and fried plantain",
+      "es": "Langostinos al curry con arroz y plátano frito"
+    },
+    {
+      "src": "/images/menu/gambones-plancha-sarten.jpg",
+      "en": "Grilled king prawns",
+      "es": "Gambones a la plancha"
+    },
+    {
+      "src": "/images/menu/carpaccio-ternera-rucula-parmesano.jpg",
+      "en": "Beef carpaccio with salad leaves and parmesan",
+      "es": "Carpaccio de ternera con brotes y parmesano"
+    },
+    {
+      "src": "/images/menu/dorada-espalda-patatas-limon.jpg",
+      "en": "Butterflied sea bream with chips and lemon",
+      "es": "Dorada a la espalda con patatas y limón"
+    },
+    {
+      "src": "/images/menu/salmon-salsa-holandesa-mejillones.jpg",
+      "en": "Salmon with hollandaise sauce and mussels",
+      "es": "Salmón con salsa holandesa y mejillones"
+    },
+    {
+      "src": "/images/gallery/portada-nosotros.jpg",
+      "en": "The dining room dressed for Christmas",
+      "es": "La sala decorada en Navidad"
+    },
+    {
+      "src": "/images/gallery/portada-contacto.jpg",
+      "en": "Covered terrace with warm lighting",
+      "es": "Terraza cubierta con iluminación cálida"
+    },
+    {
+      "src": "/images/menu/pechuga-pollo-salsa-champinones.jpg",
+      "en": "Chicken breast in creamy mushroom sauce",
+      "es": "Pechuga de pollo con salsa de champiñones"
+    },
+    {
+      "src": "/images/menu/ensalada-templada-frutos-secos.jpg",
+      "en": "Warm salad",
+      "es": "Ensalada templada"
+    },
+    {
+      "src": "/images/menu/seleccion-vinos-blancos.jpg",
+      "en": "Our selection of white and rosé wines",
+      "es": "Nuestra selección de vinos blancos y rosados"
+    },
+    {
+      "src": "/images/menu/seleccion-vinos-tintos.jpg",
+      "en": "Our selection of red wines",
+      "es": "Nuestra selección de vinos tintos"
+    },
+    {
+      "src": "/images/menu/cafes-especiales-irlandes-nata.jpg",
+      "en": "Speciality coffees with cream",
+      "es": "Cafés especiales con nata"
+    },
+    {
+      "src": "/images/menu/tarta-tiramisu-nata-chocolate.jpg",
+      "en": "Tiramisu with cream and chocolate",
+      "es": "Tiramisú con nata y chocolate"
+    },
+    {
+      "src": "/images/menu/tarta-queso-frutos-rojos-tarro.jpg",
+      "en": "Cheesecake in a jar with red berries",
+      "es": "Tarta de queso en tarro con frutos rojos"
+    }
   ]
 }
