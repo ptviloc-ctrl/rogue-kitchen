@@ -1,0 +1,249 @@
+# Decap CMS — panel en https://www.roguekitchen.es/admin/
+# Cloudflare Pages no incluye login de GitHub: despliega un proxy OAuth gratuito
+# (p. ej. https://github.com/sveltia/sveltia-cms-auth en Cloudflare Workers) y pon su URL en base_url.
+
+backend:
+  name: github
+  repo: TU-USUARIO/rogue-kitchen        # ← cambia por tu repositorio
+  branch: main
+  base_url: https://rk-cms-auth.TU-SUBDOMINIO.workers.dev   # ← URL de tu Worker OAuth
+
+locale: es
+site_url: https://www.roguekitchen.es
+display_url: https://www.roguekitchen.es
+media_folder: public/images/menu
+public_folder: /images/menu
+
+collections:
+  # ───────────────────────── CARTA ─────────────────────────
+  - name: menu
+    label: "Carta / Menu"
+    editor: { preview: false }
+    files:
+      - name: menu
+        label: "Carta completa"
+        file: src/data/menu.json
+        format: json
+        fields:
+          - { name: currency, label: Moneda, widget: hidden, default: EUR }
+          - name: categories
+            label: Categorías
+            widget: list
+            summary: "{{fields.es}} / {{fields.en}}"
+            fields:
+              - { name: id, label: "ID", widget: string }
+              - { name: en, label: "Nombre EN", widget: string }
+              - { name: es, label: "Nombre ES", widget: string }
+          - name: items
+            label: Platos
+            label_singular: Plato
+            widget: list
+            collapsed: true
+            summary: "{{fields.es.name}} — {{fields.price}} €"
+            fields:
+              - { name: id, label: "ID único (ej. garlic-prawns)", widget: string }
+              - name: category
+                label: Categoría
+                widget: select
+                options:
+                  - { label: "Entrantes / Starters", value: starters }
+                  - { label: "Ensaladas y Pasta / Salads & Pasta", value: salads-pasta }
+                  - { label: "Platos Principales / Main Courses", value: mains }
+                  - { label: "Hamburguesas / Burgers", value: burgers }
+              - { name: available, label: "Disponible", widget: boolean, default: true }
+              - { name: featured, label: "Destacado ★", widget: boolean, default: false, required: false }
+              - { name: price, label: "Precio (€)", widget: number, value_type: float, step: 0.05, min: 0 }
+              - { name: priceFrom, label: "Mostrar 'Desde'", widget: boolean, default: false, required: false }
+              - { name: image, label: "Foto (opcional)", widget: image, required: false, default: "" }
+              - name: en
+                label: English
+                widget: object
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: description, label: Description, widget: text, required: false }
+              - name: es
+                label: Español
+                widget: object
+                fields:
+                  - { name: name, label: Nombre, widget: string }
+                  - { name: description, label: Descripción, widget: text, required: false }
+              - name: options
+                label: "Opciones con precio (ej. Pollo / Gambas)"
+                widget: list
+                required: false
+                default: []
+                fields:
+                  - { name: en, label: "Opción EN", widget: string }
+                  - { name: es, label: "Opción ES", widget: string }
+                  - { name: price, label: "Precio (€)", widget: number, value_type: float, step: 0.05 }
+              - name: extras
+                label: "Extras / suplementos"
+                widget: list
+                required: false
+                default: []
+                fields:
+                  - { name: en, label: "Extra EN", widget: string }
+                  - { name: es, label: "Extra ES", widget: string }
+                  - { name: price, label: "Suplemento (€)", widget: number, value_type: float, step: 0.05 }
+              - name: allergens
+                label: "Alérgenos (14 UE)"
+                widget: select
+                multiple: true
+                required: false
+                default: []
+                options:
+                  - { label: "Gluten", value: gluten }
+                  - { label: "Crustáceos", value: crustaceans }
+                  - { label: "Huevos", value: eggs }
+                  - { label: "Pescado", value: fish }
+                  - { label: "Cacahuetes", value: peanuts }
+                  - { label: "Soja", value: soy }
+                  - { label: "Leche / lactosa", value: milk }
+                  - { label: "Frutos de cáscara", value: nuts }
+                  - { label: "Apio", value: celery }
+                  - { label: "Mostaza", value: mustard }
+                  - { label: "Sésamo", value: sesame }
+                  - { label: "Sulfitos", value: sulphites }
+                  - { label: "Altramuces", value: lupin }
+                  - { label: "Moluscos", value: molluscs }
+
+  # ─────────────────────── GALERÍA ────────────────────────
+  - name: gallery
+    label: "Galería"
+    editor: { preview: false }
+    files:
+      - name: gallery
+        label: Fotos de la galería
+        file: src/data/gallery.json
+        format: json
+        media_folder: /public/images/gallery
+        public_folder: /images/gallery
+        fields:
+          - name: images
+            label: Fotos
+            widget: list
+            fields:
+              - { name: src, label: Foto, widget: image }
+              - { name: en, label: "Description (EN)", widget: string }
+              - { name: es, label: "Descripción (ES)", widget: string }
+
+  # ──────────────────── DATOS DEL LOCAL ───────────────────
+  - name: site
+    label: "Datos del restaurante"
+    editor: { preview: false }
+    files:
+      - name: site
+        label: "Contacto, enlaces, horario y textos"
+        file: src/data/site.json
+        format: json
+        fields:
+          - { name: name, label: "Nombre comercial", widget: string }
+          - { name: domain, label: "Dominio", widget: string }
+          - { name: email, label: Email, widget: string }
+          - { name: owner, label: Titular, widget: string }
+          - { name: nif, label: NIF, widget: string }
+          - name: address
+            label: Dirección
+            widget: object
+            fields:
+              - { name: street, label: Calle, widget: string }
+              - { name: postalCode, label: CP, widget: string }
+              - { name: locality, label: Localidad, widget: string }
+              - { name: region, label: Provincia, widget: string }
+              - { name: country, label: "País (código)", widget: string }
+              - name: countryName
+                label: "País (nombre)"
+                widget: object
+                fields:
+                  - { name: en, label: EN, widget: string }
+                  - { name: es, label: ES, widget: string }
+          - name: phoneLandline
+            label: "Teléfono fijo"
+            widget: object
+            fields:
+              - { name: display, label: "Como se muestra", widget: string }
+              - { name: tel, label: "Enlace (+34…)", widget: string }
+          - name: phoneMobile
+            label: "Móvil / WhatsApp"
+            widget: object
+            fields:
+              - { name: display, label: "Como se muestra", widget: string }
+              - { name: tel, label: "Enlace (+34…)", widget: string }
+          - { name: whatsapp, label: "WhatsApp (solo números con 34)", widget: string }
+          - { name: mapsUrl, label: "Google Maps (Cómo llegar)", widget: string }
+          - { name: mapsEmbedUrl, label: "Google Maps (embed)", widget: string }
+          - { name: googleReviewUrl, label: "Enlace reseña Google", widget: string }
+          - { name: youtubeUrl, label: YouTube, widget: string }
+          - { name: instagramUrl, label: Instagram, widget: string, required: false }
+          - { name: facebookUrl, label: Facebook, widget: string, required: false }
+          - name: hours
+            label: Horario
+            widget: object
+            fields:
+              - { name: en, label: "Opening hours (EN)", widget: text, required: false }
+              - { name: es, label: "Horario (ES)", widget: text, required: false }
+          - { name: heroImage, label: "Foto de portada", widget: image, required: false }
+          - name: texts
+            label: Textos
+            widget: object
+            fields:
+              - name: en
+                label: English
+                widget: object
+                fields:
+                  - { name: slogan, label: Slogan, widget: string }
+                  - { name: heroTitle, label: "Hero title", widget: string }
+                  - { name: heroLead, label: "Hero subtitle", widget: string }
+                  - { name: homeIntro, label: "Home text 1", widget: text }
+                  - { name: homeIntro2, label: "Home text 2", widget: text }
+                  - { name: aboutTitle, label: "About title", widget: string }
+                  - { name: aboutText, label: "About text", widget: text }
+                  - name: pillars
+                    label: Pillars
+                    widget: list
+                    fields:
+                      - { name: title, label: Title, widget: string }
+                      - { name: text, label: Text, widget: text }
+              - name: es
+                label: Español
+                widget: object
+                fields:
+                  - { name: slogan, label: Eslogan, widget: string }
+                  - { name: heroTitle, label: "Título portada", widget: string }
+                  - { name: heroLead, label: "Subtítulo portada", widget: string }
+                  - { name: homeIntro, label: "Texto inicio 1", widget: text }
+                  - { name: homeIntro2, label: "Texto inicio 2", widget: text }
+                  - { name: aboutTitle, label: "Título Sobre nosotros", widget: string }
+                  - { name: aboutText, label: "Texto Sobre nosotros", widget: text }
+                  - name: pillars
+                    label: Pilares
+                    widget: list
+                    fields:
+                      - { name: title, label: Título, widget: string }
+                      - { name: text, label: Texto, widget: text }
+
+  # ─────────────────── PÁGINAS LEGALES ────────────────────
+  - name: legal-es
+    label: "Legales (ES)"
+    folder: src/content/legal/es
+    create: false
+    delete: false
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: description, label: "Descripción SEO", widget: string }
+      - { name: updated, label: "Última actualización", widget: datetime, format: "YYYY-MM-DD", time_format: false, date_format: "DD/MM/YYYY" }
+      - { name: body, label: Contenido, widget: markdown }
+  - name: legal-en
+    label: "Legal (EN)"
+    folder: src/content/legal/en
+    create: false
+    delete: false
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: "SEO description", widget: string }
+      - { name: updated, label: "Last updated", widget: datetime, format: "YYYY-MM-DD", time_format: false, date_format: "DD/MM/YYYY" }
+      - { name: body, label: Content, widget: markdown }

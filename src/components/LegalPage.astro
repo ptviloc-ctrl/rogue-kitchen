@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { routes, type Lang, type RouteKey } from '../i18n/ui';
+
+interface Props { lang: Lang; routeKey: Exclude<RouteKey, 'home'>; file: string }
+const { lang, routeKey, file } = Astro.props;
+
+const docs = import.meta.glob<{
+  frontmatter: { title: string; description: string; updated: string };
+  Content: any;
+}>('../content/legal/**/*.md', { eager: true });
+
+const doc = docs[`../content/legal/${file}.md`];
+if (!doc) throw new Error(`Legal document not found: ${file}`);
+const { title, description, updated } = doc.frontmatter;
+const Content = doc.Content;
+const updatedLabel = new Date(updated).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric',
+});
+---
+
+<Layout lang={lang} routeKey={routeKey} title={`${title} | Rogue Kitchen`} description={description}>
+  <section class="bg-white">
+    <div class="container-rk py-14 sm:py-20">
+      <a href={routes.home[lang]} class="text-sm text-muted hover:text-brand-dark">← Rogue Kitchen</a>
+      <h1 class="mt-4 text-4xl sm:text-5xl">{title}</h1>
+      <article class="prose-legal mt-8">
+        <Content />
+        <p class="mt-10 text-sm text-muted">
+          {lang === 'es' ? 'Última actualización' : 'Last updated'}: {updatedLabel}
+        </p>
+      </article>
+    </div>
+  </section>
+</Layout>

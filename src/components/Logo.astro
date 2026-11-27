@@ -1,0 +1,9 @@
+---
+// Logotipo tipográfico provisional. Sustituir por /public/logo.svg si se dispone del logo oficial.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<span class:list={['flex items-baseline gap-1.5 leading-none', cls]}>
+  <span class="font-display text-[1.35rem] font-semibold tracking-tight">Rogue</span>
+  <span class="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-brand">Kitchen</span>
+</span>

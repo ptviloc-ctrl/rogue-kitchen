@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Menu from './Menu.astro';
+import Gallery from './Gallery.astro';
+import Contact from './Contact.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const seo = {
+  en: {
+    title: 'Rogue Kitchen | Mediterranean & International Restaurant in Cabo Roig, Orihuela Costa',
+    description: 'Restaurant in Cabo Roig, Orihuela Costa: garlic prawns, mussels, fresh seafood, premium steaks and cocktails. See our menu with allergens and book your table by WhatsApp.',
+  },
+  es: {
+    title: 'Rogue Kitchen | Restaurante Mediterráneo e Internacional en Cabo Roig, Orihuela Costa',
+    description: 'Restaurante en Cabo Roig, Orihuela Costa: gambas al ajillo, mejillones, marisco fresco, carnes premium y cócteles. Consulta la carta con alérgenos y reserva por WhatsApp.',
+  },
+}[lang];
+---
+
+<Layout lang={lang} routeKey="home" title={seo.title} description={seo.description} schema>
+  <Hero lang={lang} />
+  <About lang={lang} />
+  <Menu lang={lang} />
+  <Gallery lang={lang} />
+  <Contact lang={lang} />
+</Layout>

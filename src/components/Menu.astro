@@ -1,0 +1,247 @@
+---
+import menu from '../data/menu.json';
+import { ALLERGENS, ALLERGEN_MAP } from '../data/allergens';
+import { useTranslations, formatPrice, type Lang } from '../i18n/ui';
+import AllergenIcon from './AllergenIcon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+type Item = (typeof menu.items)[number];
+const items = (menu.items as Item[]).filter((i) => i.available !== false);
+const categories = menu.categories
+  .map((c) => ({ ...c, items: items.filter((i) => i.category === c.id) }))
+  .filter((c) => c.items.length > 0);
+---
+
+<section id="menu" class="scroll-mt-16 bg-cream" data-menu data-lang={lang}>
+  <div class="container-rk pt-20 sm:pt-28">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="eyebrow">{t('menu.eyebrow')}</p>
+        <h2 class="mt-3 text-4xl sm:text-5xl">{t('menu.title')}</h2>
+      </div>
+      <p class="max-w-md text-sm text-muted">{t('menu.intro')}</p>
+    </div>
+  </div>
+
+  <!-- Barra de filtros fija bajo la cabecera -->
+  <div class="sticky top-16 z-30 mt-8 border-y border-line bg-cream/95 backdrop-blur">
+    <div class="container-rk py-3">
+      <div class="flex items-center gap-2">
+        <div class="-ml-5 flex min-w-0 flex-1 gap-2 overflow-x-auto py-0.5 pl-5 pr-2 [scrollbar-width:none] sm:ml-0 sm:pl-0" role="toolbar" aria-label={t('nav.menu')}>
+          <button type="button" class="cat-btn chip shrink-0" data-cat="all" aria-pressed="true">{t('menu.all')}</button>
+          {categories.map((c) => (
+            <button type="button" class="cat-btn chip shrink-0" data-cat={c.id} aria-pressed="false">{c[lang]}</button>
+          ))}
+        </div>
+        <button
+          type="button"
+          id="allergen-toggle"
+          class="chip shrink-0 !border-charcoal !bg-charcoal !text-white"
+          aria-expanded="false"
+          aria-controls="allergen-panel"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg>
+          {t('menu.filter.title')}
+          <span id="allergen-count" class="hidden rounded-full bg-brand px-1.5 text-[10px] leading-4"></span>
+        </button>
+      </div>
+
+      <div id="allergen-panel" class="hidden max-h-[60dvh] overflow-y-auto overscroll-contain pt-4 pb-2">
+        <p class="text-xs text-muted">{t('menu.filter.help')}</p>
+        <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+          {ALLERGENS.map((a) => (
+            <button type="button" class="allergen-btn chip justify-start !rounded-xl !py-2 text-left" data-allergen={a.code} aria-pressed="false">
+              <AllergenIcon code={a.code} lang={lang} size={18} class="shrink-0" />
+              <span class="leading-tight">{a[lang]}</span>
+            </button>
+          ))}
+        </div>
+        <div class="mt-3 flex flex-wrap items-center gap-3 text-xs">
+          <fieldset class="flex items-center gap-1 rounded-full border border-line bg-white p-0.5">
+            <legend class="sr-only">{t('menu.filter.title')}</legend>
+            <label class="cursor-pointer rounded-full px-3 py-1.5 has-[:checked]:bg-charcoal has-[:checked]:text-white">
+              <input type="radio" name="allergen-mode" value="hide" class="sr-only" checked /> {t('menu.filter.hide')}
+            </label>
+            <label class="cursor-pointer rounded-full px-3 py-1.5 has-[:checked]:bg-charcoal has-[:checked]:text-white">
+              <input type="radio" name="allergen-mode" value="mark" class="sr-only" /> {t('menu.filter.mark')}
+            </label>
+          </fieldset>
+          <button type="button" id="allergen-clear" class="font-semibold text-brand-dark underline underline-offset-2">{t('menu.filter.clear')}</button>
+          <p id="menu-status" class="ml-auto text-muted" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-rk pb-20 sm:pb-28">
+    {categories.map((c) => (
+      <section class="menu-cat scroll-mt-36 pt-12" data-cat-section={c.id} aria-labelledby={`cat-${c.id}`}>
+        <h3 id={`cat-${c.id}`} class="flex items-baseline gap-3 text-2xl sm:text-3xl">
+          {c[lang]}
+          <span class="h-px flex-1 bg-line"></span>
+        </h3>
+        <ul class="mt-6 grid gap-x-10 gap-y-2 md:grid-cols-2">
+          {c.items.map((item) => (
+            <li
+              class="menu-item group relative rounded-xl border border-transparent p-4 transition-colors hover:border-line hover:bg-white"
+              data-allergens={item.allergens.join(' ')}
+            >
+              <article>
+                {item.image && (
+                  <img src={item.image} alt={item[lang].name} loading="lazy" decoding="async" width="640" height="400" class="mb-3 aspect-[16/10] w-full rounded-lg object-cover" />
+                )}
+                <div class="flex items-baseline gap-3">
+                  <h4 class="font-display text-lg font-medium text-charcoal">
+                    {item[lang].name}
+                    {item.featured && <span class="ml-1 align-middle text-[10px] font-sans font-semibold uppercase tracking-wider text-brand-dark">★</span>}
+                  </h4>
+                  <span class="mb-1 flex-1 border-b border-dotted border-charcoal/25" aria-hidden="true"></span>
+                  <p class="shrink-0 font-semibold tabular-nums text-charcoal">
+                    {item.priceFrom && <span class="mr-1 text-xs font-normal text-muted">{t('menu.from')}</span>}
+                    {formatPrice(item.price, lang)}
+                  </p>
+                </div>
+                <p class="mt-1.5 text-sm leading-relaxed text-muted">{item[lang].description}</p>
+
+                {item.options.length > 0 && (
+                  <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink">
+                    {item.options.map((o) => (
+                      <li>{o[lang]} · <span class="font-semibold tabular-nums">{formatPrice(o.price, lang)}</span></li>
+                    ))}
+                  </ul>
+                )}
+                {item.extras.length > 0 && (
+                  <ul class="mt-2 space-y-0.5 text-xs text-muted">
+                    {item.extras.map((e) => (
+                      <li><span class="font-semibold text-ink">+ {formatPrice(e.price, lang)}</span> {e[lang]}</li>
+                    ))}
+                  </ul>
+                )}
+
+                <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                  {item.allergens.length === 0 ? (
+                    <span class="text-xs text-muted">{t('menu.noAllergens')}</span>
+                  ) : (
+                    <>
+                      <span class="sr-only">{t('menu.contains')}: {item.allergens.map((a) => ALLERGEN_MAP[a]?.[lang]).join(', ')}</span>
+                      {item.allergens.map((a) => (
+                        <span class="allergen-badge inline-flex h-7 w-7 items-center justify-center rounded-full border border-line bg-white text-charcoal/70" data-code={a} aria-hidden="true">
+                          <AllergenIcon code={a} lang={lang} size={16} />
+                        </span>
+                      ))}
+                    </>
+                  )}
+                  <span class="warn-badge ml-auto hidden rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-red-700">
+                    ⚠ {t('menu.warning')}
+                  </span>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <p id="menu-empty" class="mt-12 hidden rounded-xl border border-dashed border-line bg-white p-6 text-center text-sm text-muted">
+      {t('menu.empty')}
+    </p>
+
+    <details class="mt-14 rounded-2xl border border-line bg-white p-5 open:pb-6">
+      <summary class="cursor-pointer select-none font-semibold text-charcoal">{t('menu.legend')}</summary>
+      <ul class="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3 lg:grid-cols-5">
+        {ALLERGENS.map((a) => (
+          <li class="flex items-center gap-2">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-charcoal/80">
+              <AllergenIcon code={a.code} lang={lang} size={18} />
+            </span>
+            {a[lang]}
+          </li>
+        ))}
+      </ul>
+    </details>
+    <p class="mt-6 text-xs leading-relaxed text-muted">{t('menu.disclaimer')}</p>
+  </div>
+</section>
+
+<style>
+  .cat-btn[aria-pressed='true'] { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }
+  .allergen-btn[aria-pressed='true'] { background: #fff1f0; border-color: #e05a47; color: #a3271a; }
+  .allergen-btn[aria-pressed='true'] span { text-decoration: line-through; }
+  .menu-item.is-flagged { background: #fff7f5; border-color: #f4c7bf; }
+  .menu-item.is-flagged .warn-badge { display: inline-flex; }
+  .allergen-badge.is-hit { background: #e05a47; border-color: #e05a47; color: #fff; }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-menu]');
+  if (root) {
+    const lang = root.dataset.lang;
+    const STORAGE = 'rk-avoid';
+    const catBtns = [...root.querySelectorAll<HTMLButtonElement>('.cat-btn')];
+    const alBtns = [...root.querySelectorAll<HTMLButtonElement>('.allergen-btn')];
+    const sections = [...root.querySelectorAll<HTMLElement>('[data-cat-section]')];
+    const items = [...root.querySelectorAll<HTMLElement>('.menu-item')];
+    const panel = document.getElementById('allergen-panel')!;
+    const toggle = document.getElementById('allergen-toggle')!;
+    const count = document.getElementById('allergen-count')!;
+    const status = document.getElementById('menu-status')!;
+    const empty = document.getElementById('menu-empty')!;
+
+    let cat = 'all';
+    let mode: 'hide' | 'mark' = 'hide';
+    let avoid = new Set<string>();
+    try { avoid = new Set(JSON.parse(sessionStorage.getItem(STORAGE) || '[]')); } catch {}
+
+    const apply = () => {
+      let visible = 0;
+      items.forEach((el) => {
+        const codes = (el.dataset.allergens || '').split(' ').filter(Boolean);
+        const hit = codes.some((c) => avoid.has(c));
+        const hidden = hit && mode === 'hide';
+        el.hidden = hidden;
+        el.classList.toggle('is-flagged', hit && mode === 'mark');
+        el.querySelectorAll<HTMLElement>('.allergen-badge').forEach((b) =>
+          b.classList.toggle('is-hit', avoid.has(b.dataset.code || '')),
+        );
+      });
+      sections.forEach((s) => {
+        const inCat = cat === 'all' || s.dataset.catSection === cat;
+        const n = [...s.querySelectorAll<HTMLElement>('.menu-item')].filter((i) => !i.hidden).length;
+        s.hidden = !inCat || n === 0;
+        if (!s.hidden) visible += n;
+      });
+      catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+      alBtns.forEach((b) => b.setAttribute('aria-pressed', String(avoid.has(b.dataset.allergen || ''))));
+      count.textContent = String(avoid.size);
+      count.classList.toggle('hidden', avoid.size === 0);
+      empty.classList.toggle('hidden', visible > 0);
+      status.textContent = `${visible} ${lang === 'es' ? 'platos' : 'dishes'}${avoid.size ? ` · ${lang === 'es' ? 'evitando' : 'avoiding'} ${avoid.size}` : ''}`;
+      try { sessionStorage.setItem(STORAGE, JSON.stringify([...avoid])); } catch {}
+    };
+
+    catBtns.forEach((b) => b.addEventListener('click', () => {
+      cat = b.dataset.cat || 'all';
+      apply();
+      const target = cat === 'all' ? root : root.querySelector(`[data-cat-section="${cat}"]`);
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+    alBtns.forEach((b) => b.addEventListener('click', () => {
+      const code = b.dataset.allergen!;
+      avoid.has(code) ? avoid.delete(code) : avoid.add(code);
+      apply();
+    }));
+    root.querySelectorAll<HTMLInputElement>('input[name="allergen-mode"]').forEach((r) =>
+      r.addEventListener('change', () => { mode = r.value as 'hide' | 'mark'; apply(); }),
+    );
+    document.getElementById('allergen-clear')!.addEventListener('click', () => { avoid.clear(); apply(); });
+    toggle.addEventListener('click', () => {
+      const open = panel.classList.toggle('hidden') === false;
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    if (avoid.size) { panel.classList.remove('hidden'); toggle.setAttribute('aria-expanded', 'true'); }
+    apply();
+  }
+</script>

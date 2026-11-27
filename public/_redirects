@@ -1,0 +1,6 @@
+# Antiguas URLs de Google Sites → nuevas (añade aquí las que tuviera la web anterior)
+/home            /              301
+/menu            /#menu         301
+/carta           /es/#menu      301
+/contact         /#contact      301
+/contacto        /es/#contact   301

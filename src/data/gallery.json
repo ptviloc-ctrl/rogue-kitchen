@@ -1,0 +1,10 @@
+{
+  "images": [
+    { "src": "/images/gallery/placeholder-1.svg", "en": "Grilled octopus with baby potatoes", "es": "Pulpo a la brasa con patatas baby" },
+    { "src": "/images/gallery/placeholder-2.svg", "en": "Garlic prawns in olive oil", "es": "Gambas al ajillo en aceite de oliva" },
+    { "src": "/images/gallery/placeholder-3.svg", "en": "Rogue Kitchen dining room", "es": "Sala de Rogue Kitchen" },
+    { "src": "/images/gallery/placeholder-4.svg", "en": "Signature cocktails at the bar", "es": "Cócteles de autor en la barra" },
+    { "src": "/images/gallery/placeholder-5.svg", "en": "Prime fillet steak", "es": "Solomillo de ternera" },
+    { "src": "/images/gallery/placeholder-6.svg", "en": "Terrace in Cabo Roig", "es": "Terraza en Cabo Roig" }
+  ]
+}

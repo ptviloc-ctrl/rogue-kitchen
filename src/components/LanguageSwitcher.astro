@@ -1,0 +1,39 @@
+---
+import { routes, useTranslations, type Lang, type RouteKey } from '../i18n/ui';
+
+interface Props { lang: Lang; routeKey: RouteKey }
+const { lang, routeKey } = Astro.props;
+const t = useTranslations(lang);
+const langs: Lang[] = ['en', 'es'];
+---
+
+<div class="flex items-center rounded-full border border-white/20 p-0.5 text-xs font-semibold" role="group" aria-label={t('lang.label')}>
+  {langs.map((l, i) => (
+    <>
+      {i > 0 && <span class="sr-only">|</span>}
+      <a
+        href={routes[routeKey][l]}
+        hreflang={l}
+        lang={l}
+        data-lang-link
+        aria-current={l === lang ? 'true' : undefined}
+        class:list={[
+          'rounded-full px-2.5 py-1 uppercase tracking-wider transition-colors',
+          l === lang ? 'bg-brand text-white' : 'text-white/70 hover:text-white',
+        ]}
+      >
+        {l}
+      </a>
+    </>
+  ))}
+</div>
+
+<script>
+  // Mantiene la sección (#menu, #contact…) al cambiar de idioma.
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((a) => {
+    a.addEventListener('click', () => {
+      if (location.hash) a.href = a.href.split('#')[0] + location.hash;
+      try { localStorage.setItem('rk-lang', a.hreflang); } catch {}
+    });
+  });
+</script>

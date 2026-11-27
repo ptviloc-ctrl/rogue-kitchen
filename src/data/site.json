@@ -1,0 +1,94 @@
+{
+  "name": "Rogue Kitchen",
+  "domain": "https://www.roguekitchen.es",
+  "email": "info@roguekitchen.es",
+  "owner": "Willian Segura Yepes",
+  "nif": "60939419E",
+  "address": {
+    "street": "C. del Mar, 7B, C.C. Playamarina 1, Local 14",
+    "postalCode": "03189",
+    "locality": "Cabo Roig, Orihuela Costa",
+    "region": "Alicante",
+    "country": "ES",
+    "countryName": {
+      "en": "Spain",
+      "es": "España"
+    }
+  },
+  "phoneLandline": {
+    "display": "+34 966 94 18 93",
+    "tel": "+34966941893"
+  },
+  "phoneMobile": {
+    "display": "+34 603 28 68 29",
+    "tel": "+34603286829"
+  },
+  "whatsapp": "34603286829",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Rogue+Kitchen+C.C.+Playamarina+1+Cabo+Roig+Orihuela+Costa",
+  "mapsEmbedUrl": "https://www.google.com/maps?q=Rogue+Kitchen,+C.C.+Playamarina+1,+Cabo+Roig,+Orihuela+Costa&output=embed",
+  "googleReviewUrl": "https://www.google.com/maps/search/?api=1&query=Rogue+Kitchen+Cabo+Roig",
+  "youtubeUrl": "https://www.youtube.com/results?search_query=Rogue+Kitchen+Cabo+Roig",
+  "instagramUrl": "",
+  "facebookUrl": "",
+  "hours": {
+    "en": "",
+    "es": ""
+  },
+  "heroImage": "",
+  "texts": {
+    "en": {
+      "slogan": "Mediterranean and International Cuisine in Cabo Roig, Orihuela Costa",
+      "heroTitle": "Searching for the best dinner spot in Orihuela Costa?",
+      "heroLead": "Welcome to Rogue Kitchen.",
+      "homeIntro": "If you’re looking for restaurants in Orihuela Costa where you can enjoy authentic local cuisine, you’ve come to the right place. Our gastronomic concept takes you straight to the heart of the Mediterranean, with traditional regional dishes such as garlic prawns, mussels, fresh seafood, and premium quality meats, all prepared using classic recipes.",
+      "homeIntro2": "More than just a restaurant, we offer an experience. Let yourself be tempted by authentic Spanish gastronomy, perfectly paired with a carefully curated selection of the finest cocktails. You’ve just found the perfect place to dine in Orihuela Costa and enjoy an unforgettable evening filled with flavour, atmosphere, and style.",
+      "aboutTitle": "Passion for Mediterranean Flavour in Cabo Roig",
+      "aboutText": "Rogue Kitchen was born from a dream: to create a space in Cabo Roig where the rich culinary tradition of the Mediterranean meets a modern vision and a slightly rebellious (“Rogue”) spirit.",
+      "pillars": [
+        {
+          "title": "Authenticity",
+          "text": "Honoring the roots of Mediterranean cuisine."
+        },
+        {
+          "title": "Quality",
+          "text": "Using only the finest fresh ingredients."
+        },
+        {
+          "title": "Creativity",
+          "text": "Adding our ‘Rogue’ touch to surprise and delight."
+        },
+        {
+          "title": "Hospitality",
+          "text": "Creating a welcoming environment where every guest feels special."
+        }
+      ]
+    },
+    "es": {
+      "slogan": "Cocina Mediterránea e Internacional en Cabo Roig, Orihuela Costa",
+      "heroTitle": "¿Buscas el mejor lugar para cenar en Orihuela Costa?",
+      "heroLead": "Bienvenido a Rogue Kitchen.",
+      "homeIntro": "Si buscas un restaurante en Cabo Roig donde disfrutar de auténtica gastronomía mediterránea e internacional, estás en el sitio adecuado. Nuestro concepto culinario te lleva directo al corazón del Mediterráneo con platos tradicionales como gambas al ajillo, mejillones, marisco fresco y carnes de primera calidad, elaborados con recetas clásicas y un toque actual.",
+      "homeIntro2": "Más que un restaurante, ofrecemos una experiencia completa maridada con una cuidada selección de cócteles.",
+      "aboutTitle": "Pasión por el sabor mediterráneo en Cabo Roig",
+      "aboutText": "Rogue Kitchen nació de un sueño: crear en Cabo Roig un espacio donde la rica tradición culinaria del Mediterráneo se encuentra con una visión moderna y un espíritu algo rebelde («Rogue»).",
+      "pillars": [
+        {
+          "title": "Autenticidad",
+          "text": "Honrando las raíces de la cocina mediterránea."
+        },
+        {
+          "title": "Calidad",
+          "text": "Seleccionando solo los mejores ingredientes frescos y de temporada."
+        },
+        {
+          "title": "Creatividad",
+          "text": "Añadiendo nuestro toque rebelde para sorprender en cada plato."
+        },
+        {
+          "title": "Hospitalidad",
+          "text": "Creando un ambiente acogedor donde cada cliente se siente como en casa."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+---
+import { useTranslations, localizedPath, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<!--
+  Banner conforme a la Guía sobre el uso de cookies de la AEPD (jul. 2023):
+  · Primera capa con "Aceptar", "Rechazar" y "Configurar" al mismo nivel y con el mismo diseño.
+  · Nada de terceros se carga antes del consentimiento. Sin casillas premarcadas.
+  · Retirada del consentimiento siempre accesible ("Configurar cookies" en el footer).
+-->
+<div
+  id="cookie-banner"
+  class="fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 hidden rounded-2xl border border-line bg-white p-5 text-sm shadow-2xl md:inset-x-auto md:bottom-6 md:right-6 md:max-w-md"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="cookie-title"
+>
+  <h2 id="cookie-title" class="font-sans text-base font-semibold">{t('cookies.title')}</h2>
+  <p class="mt-2 leading-relaxed text-muted">
+    {t('cookies.text')}
+    <a href={localizedPath('cookies', lang)} class="text-brand-dark underline">{t('cookies.more')}</a>
+  </p>
+
+  <div id="cookie-prefs" class="mt-4 hidden space-y-3 rounded-xl bg-cream p-4">
+    <label class="flex items-start gap-3">
+      <input type="checkbox" checked disabled class="mt-1 accent-[#E67E22]" />
+      <span><strong class="block">{t('cookies.necessary')}</strong><span class="text-xs text-muted">{t('cookies.necessary.desc')}</span></span>
+    </label>
+    <label class="flex items-start gap-3">
+      <input type="checkbox" id="cookie-external" class="mt-1 accent-[#E67E22]" />
+      <span><strong class="block">{t('cookies.external')}</strong><span class="text-xs text-muted">{t('cookies.external.desc')}</span></span>
+    </label>
+  </div>
+
+  <div class="mt-4 grid grid-cols-3 gap-2">
+    <button type="button" data-cookie="reject" class="rounded-full border border-charcoal px-3 py-2.5 text-xs font-semibold text-charcoal hover:bg-charcoal hover:text-white">{t('cookies.reject')}</button>
+    <button type="button" data-cookie="configure" class="rounded-full border border-charcoal px-3 py-2.5 text-xs font-semibold text-charcoal hover:bg-charcoal hover:text-white">{t('cookies.configure')}</button>
+    <button type="button" data-cookie="accept" class="rounded-full border border-charcoal px-3 py-2.5 text-xs font-semibold text-charcoal hover:bg-charcoal hover:text-white">{t('cookies.accept')}</button>
+  </div>
+  <button type="button" data-cookie="save" class="btn-primary mt-2 hidden w-full !py-2.5">{t('cookies.save')}</button>
+</div>
+
+<script>
+  import { getConsent, setConsent, onConsentChange } from '../lib/consent';
+
+  const banner = document.getElementById('cookie-banner')!;
+  const prefs = document.getElementById('cookie-prefs')!;
+  const ext = document.getElementById('cookie-external') as HTMLInputElement;
+  const saveBtn = banner.querySelector<HTMLButtonElement>('[data-cookie="save"]')!;
+
+  const show = (withPrefs = false) => {
+    ext.checked = !!getConsent()?.external;
+    prefs.classList.toggle('hidden', !withPrefs);
+    saveBtn.classList.toggle('hidden', !withPrefs);
+    banner.classList.remove('hidden');
+  };
+  const hide = () => banner.classList.add('hidden');
+
+  if (!getConsent()) show();
+
+  banner.addEventListener('click', (e) => {
+    const action = (e.target as HTMLElement).closest<HTMLElement>('[data-cookie]')?.dataset.cookie;
+    const had = !!getConsent()?.external;
+    const decide = (external: boolean) => {
+      setConsent({ external });
+      hide();
+      if (had && !external) location.reload(); // retira el mapa ya cargado
+    };
+    if (action === 'accept') decide(true);
+    if (action === 'reject') decide(false);
+    if (action === 'configure') show(true);
+    if (action === 'save') decide(ext.checked);
+  });
+
+  onConsentChange(() => hide());
+
+  document.querySelectorAll('[data-cookie-settings]').forEach((el) =>
+    el.addEventListener('click', (e) => { e.preventDefault(); show(true); }),
+  );
+</script>
